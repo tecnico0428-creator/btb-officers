@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="비투비 회장">
+<meta property="og:description" content="정모 공지, 참석 명단, 행사 글">
+<meta name="apple-mobile-web-app-title" content="비투비 회장">
+<meta name="theme-color" content="#1e3a8a">
+<title>비투비 회장</title>
+<style>:root{--c:#1e3a8a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:#f3f4f6;color:#161a20;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 12px}
+header h1{margin:0;font-size:22px}
+header p{margin:2px 0 0;font-size:14px;opacity:.9}
+nav{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid #d9dce1}
+nav button{flex:1 0 auto;min-width:64px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;margin:0;padding:12px 10px;color:#555;white-space:nowrap}
+nav button.on{color:var(--c);border-bottom-color:var(--c);font-weight:700}
+main{max-width:640px;margin:0 auto;padding:12px 12px 80px}
+.card{background:#fff;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:16px;margin:14px 0 6px}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+button,.button{display:inline-block;min-height:44px;margin:4px 4px 4px 0;padding:8px 14px;border:1px solid #c9ced6;border-radius:10px;background:#fff;color:#161a20;font:inherit;text-decoration:none;cursor:pointer}
+button.primary{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+button.small{min-height:36px;padding:4px 10px;font-size:14px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid #c9ced6;border-radius:10px;font:inherit;background:#fff;color:inherit}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:0 0 22px;margin:0;accent-color:var(--c)}
+textarea.post{background:#fafbfc}
+.field{display:block;margin:8px 0}
+.field>span{display:block;font-size:14px;color:#555;margin-bottom:3px}
+.note{font-size:14px;color:#606774;margin:6px 0}
+.big{font-size:19px;font-weight:700;margin:8px 0}
+.huge{font-size:30px;font-weight:800;margin:0;color:var(--c)}
+.row{display:flex;gap:6px;align-items:center;margin:6px 0}
+.row input,.row select{flex:1;min-width:0}
+.row button,.row .button{flex:0 0 auto;margin:0}
+ul,ol{padding-left:20px;margin:6px 0}
+ul.checks,ul.year,ul.rows{list-style:none;padding:0}
+ul.checks li{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eceef1;padding:8px 0}
+ul.checks label{display:flex;gap:10px;flex:1;align-items:flex-start;cursor:pointer}
+ul.checks b{display:block;font-size:13px;color:var(--c)}
+ul.checks input:checked+div span{text-decoration:line-through;color:#888}
+ul.year li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #eceef1}
+ul.year b{flex:0 0 40px}
+ul.year li.now{background:#fff7d6;border-radius:8px;padding-left:6px}
+ul.rows li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eceef1;padding:4px 0}
+ol.names li.wait{color:#c2410c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+.pick{display:flex;gap:8px;align-items:center;min-height:40px;font-size:15px}
+i{display:inline-block;width:10px;height:10px;border-radius:3px;flex:0 0 10px;margin-right:4px}
+.team{display:flex;flex-wrap:wrap}
+button.member{border-left-width:8px}
+button.member.on{background:#fff1b8}
+.score{border-bottom:1px solid #eceef1;padding:8px 0}
+.score>div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}
+.score input{text-align:center;padding:6px 2px;min-width:0}
+.shot{border-bottom:1px solid #eceef1;padding:6px 0}
+table.sum{width:100%;border-collapse:collapse;font-size:15px}
+table.sum td{border-bottom:1px solid #eceef1;padding:5px 4px}
+table.sum td+td{text-align:right;white-space:nowrap}
+.mem{border-bottom:1px solid #eceef1;padding:8px 0}
+.mem .now{font-weight:400;font-size:13px;color:#606774}
+img.sheet{display:block;width:100%;height:auto;border:1px solid #ddd;margin:8px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;z-index:9}
+#toast.on{opacity:.95}
+
+.sync{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.2);font-size:13px}
+.sync.offline,.sync.badkey,.sync.nokey,.sync.denied{background:#fef2f2;color:#b91c1c;font-weight:700;border-radius:8px}
+#kakao:not(:empty){display:flex;align-items:center;justify-content:center;gap:8px;background:#fde68a;padding:4px 8px;font-size:14px}
+ol.steps{padding-left:0;list-style:none}
+ol.steps li{border-bottom:1px solid #eceef1;padding:9px 0}
+ol.steps b{display:block}
+ol.steps span{display:block;font-size:14px;color:#555}
+.warn{color:#b91c1c;font-weight:700}
+.wide{overflow-x:auto}
+table.grid8{font-size:14px;white-space:nowrap}
+table.grid8 tr:first-child td{font-weight:700;border-bottom:2px solid #999}
+.score1 b{flex:0 0 112px;font-size:14px;line-height:1.25}
+.score1 input{text-align:center;padding:6px 2px}
+.score1 input:nth-of-type(2){flex:0 0 52px}
+.score1 .av{flex:0 0 34px;text-align:right;font-weight:700}
+.tx{border:1px solid #e5e7eb;border-left:6px solid #2563eb;border-radius:10px;padding:2px 8px;margin:8px 0}
+.tx.out{border-left-color:#dc2626}
+nav::-webkit-scrollbar{display:none}
+nav{scrollbar-width:none}
+</style></head>
+<body><header><h1></h1><p></p><div id="sync" class="sync"></div></header><div id="kakao"></div><nav></nav><main id="view"></main><div id="toast" role="status"></div>
+<script>
+const APP={"id":"president","name":"회장","sub":"정모 공지, 참석 명단, 행사 글"};
+const API="https://script.google.com/macros/s/AKfycbyDrF78OcD2oveHRgdGMcenDzoq8htQWMg7otNU23jDP66HEiifEqplF4HRrMZoNPHX/exec";
+'use strict';
+/* ---------- 기본 도구 ---------- */
+const NS = 'btbv2-' + APP.id + '-';
+const LS = {
+  get(k, def) { try { const v = localStorage.getItem(NS + k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } },
+  set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} },
+};
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag); let val;
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'value') val = v; else if (k === 'checked') el.checked = !!v;
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c.nodeType ? c : String(c));
+  if (val !== undefined) el.value = val;
+  return el;
+}
+const card = (title, ...kids) => h('section', { class: 'card' }, title ? h('h2', null, title) : null, kids);
+const btn = (text, fn, cls) => h('button', { type: 'button', class: cls || '', onclick: fn }, text);
+const note = (t) => h('p', { class: 'note' }, t);
+const field = (label, input) => h('label', { class: 'field' }, h('span', null, label), input);
+const input = (value, on, attrs) => h('input', { ...(attrs || {}), value: value ?? '', oninput: (e) => on(e.target.value) });
+const num = (value, on, attrs) => input(value === 0 ? 0 : value || '', (v) => on(v === '' ? 0 : Number(v)), { type: 'number', inputmode: 'numeric', ...(attrs || {}) });
+const area = (value, on, rows, ph) => h('textarea', { rows: rows || 4, placeholder: ph || '', value: value || '', oninput: (e) => on(e.target.value) });
+const select = (value, options, on) => h('select', { value, onchange: (e) => on(e.target.value) }, options.map((o) => h('option', { value: Array.isArray(o) ? o[0] : o }, Array.isArray(o) ? o[1] : o)));
+const won = (n) => Math.round(n || 0).toLocaleString('ko-KR');
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('on'), 2600); }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = h('textarea', { value: text }); document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('복사했습니다. 밴드 글쓰기에 붙여 넣으세요');
+}
+function postBox(getText, rows) {
+  const ta = h('textarea', { rows: rows || 8, class: 'post', value: getText() });
+  const box = h('div', null, ta, btn('글 복사', () => copyText(ta.value), 'primary'));
+  box.refresh = () => { ta.value = getText(); };
+  return box;
+}
+
+/* ---------- 날짜 ---------- */
+const DOW = '일월화수목금토';
+const pad2 = (n) => String(n).padStart(2, '0');
+const ymd = (d) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const parseYmd = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const md = (d) => (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+const mdw = (d) => md(d) + '(' + DOW[d.getDay()] + ')';
+const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const monthKey = (d) => d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+const shiftMonth = (ym, n) => { const [y, m] = ym.split('-').map(Number); return monthKey(new Date(y, m - 1 + n, 1)); };
+const monthLabel = (ym) => ym.slice(0, 4) + '년 ' + Number(ym.slice(5)) + '월';
+const HOLIDAYS_DEFAULT = '2026-12-25, 2027-01-01, 2027-02-06, 2027-02-07, 2027-02-08, 2027-02-09, 2027-03-01, 2027-05-03, 2027-05-05, 2027-05-13, 2027-07-19, 2027-08-16, 2027-09-14, 2027-09-15, 2027-09-16, 2027-10-04, 2027-10-11, 2027-12-27';
+
+/* ---------- 공용 저장소 ---------- */
+const DOCS = ['set', 'mem', 'ev', 'led', 'fine', 'ros', 'due'];
+const KEY = (() => {
+  const m = location.hash.match(/k=([A-Za-z0-9_-]+)/);
+  if (m) { LS.set('k', m[1]); return m[1]; }
+  return LS.get('k', '');
+})();
+const cache = {}; for (const d of DOCS) cache[d] = LS.get('doc-' + d, { v: -1, data: {} });
+let pending = LS.get('pending', []);
+let syncState = KEY ? 'load' : 'nokey';
+let syncTimer = 0, syncing = false, seq = 0, loadedOnce = false;
+const apply = (out, p) => { if (p.val === null) delete out[p.id]; else out[p.id] = p.merge ? { ...(out[p.id] || {}), ...p.val } : p.val; };
+function all(doc) {
+  const out = { ...cache[doc].data };
+  for (const p of pending) if (p.doc === doc) apply(out, p);
+  return out;
+}
+const one = (doc, id) => all(doc)[id];
+function put(doc, id, val, merge) {
+  const old = pending.find((p) => p.doc === doc && p.id === id);
+  if (merge && old && old.val !== null) { val = { ...old.val, ...val }; merge = old.merge; }
+  pending = pending.filter((p) => p !== old);
+  pending.push({ doc, id, val: val === null ? null : JSON.parse(JSON.stringify(val)), merge: !!merge, n: Date.now() + '-' + (seq++) });
+  LS.set('pending', pending); setState('save'); schedule(700);
+}
+function schedule(ms) { clearTimeout(syncTimer); syncTimer = setTimeout(sync, ms); }
+function setState(s) {
+  syncState = s;
+  const el = document.getElementById('sync'); if (!el) return;
+  const text = { load: '자료 불러오는 중', save: '저장 중', ok: '저장됨', offline: '인터넷 연결 안 됨. 폰에 임시 저장됨', nokey: '열쇠 없는 주소입니다. 카톡으로 받은 링크를 다시 눌러 주세요', badkey: '열쇠가 맞지 않습니다. 새 링크를 받아 주세요', denied: '이 직책에서는 저장할 수 없는 내용입니다', full: '저장 공간이 가득 찼습니다. 관리자에게 알려 주세요' }[s] || s;
+  el.textContent = text; el.className = 'sync ' + s;
+}
+async function sync() {
+  if (!KEY) return setState('nokey');
+  if (syncing) return schedule(500);
+  syncing = true;
+  const sent = pending.slice();
+  try {
+    const have = {}; for (const d of DOCS) have[d] = cache[d].v;
+    const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k: KEY, have, ops: sent.map(({ doc, id, val, merge }) => ({ doc, id, val, merge })) }) });
+    const out = await res.json();
+    if (!out.ok) {
+      if (out.error === 'key') { setState('badkey'); if (!members().length) rerender(); }
+      else if (out.error === 'denied') { pending = pending.filter((p) => p.doc !== out.doc); LS.set('pending', pending); setState('denied'); schedule(1500); }
+      else if (out.error === 'full') { setState('full'); schedule(60000); }
+      else { setState('offline'); schedule(8000); }
+      return;
+    }
+    const done = new Set(sent.map((p) => p.n));
+    pending = pending.filter((p) => !done.has(p.n)); LS.set('pending', pending);
+    let changed = false;
+    for (const [d, doc] of Object.entries(out.docs)) {
+      const expect = { ...cache[d].data }; for (const p of sent) if (p.doc === d) apply(expect, p);
+      cache[d] = doc; LS.set('doc-' + d, doc);
+      if (JSON.stringify(expect) !== JSON.stringify(doc.data)) changed = true;
+    }
+    setState(pending.length ? 'save' : 'ok');
+    if (pending.length) schedule(400);
+    if (changed || !loadedOnce) { loadedOnce = true; refreshSoon(); }
+  } catch (e) { setState('offline'); schedule(8000); if (!members().length) rerender(); }
+  finally { syncing = false; }
+}
+function refreshSoon() {
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox') { a.addEventListener('blur', () => setTimeout(refreshSoon, 200), { once: true }); return; }
+  rerender();
+}
+
+/* ---------- 설정 ---------- */
+const DEF = { account: '', fee: 30000, gameFee: 18800, prizeFee: 10000, holidays: HOLIDAYS_DEFAULT, ptMeet: 3, ptBung: 1, ptHost: 1, gameNotice: `공지!!!!!
+계산 실수로 순위가 변동 되고 상금이 변경될경우!!
+실수로 점수를 높게 적어 다른 팀에 피해주면 회수해서 차등 팀에 지급!!
+실수로 점수를 낮게 적어 다른 팀에 이득을 줬으면 그냥 넘어갑니다~~ ^^
+신입은 정모+번개(5인이상) 4회 참석 하셔야 이벤트 게임에 참여 할수 있습니다
+4회 이전까지는 모든 이벤트게임 및 개인시드 게임 불가합니다
+팀전 팀올커버 게임만 참여가능
+1.번개 지각시 벌금 5000
+2.월 정모2회 (번개2회=정모1회)
+불참시 에버 +10 (에버로 하는 모든게임)
+3.그룹 인원이 1명일경우 다른 그룹과 같이 진행합니다
+4.금요일 정벙 7시10분 시작 (10분전 도착)
+5.공지사항은 뒷풀이 또는 다른 사석에서 전달하지말고 공지만 이용
+6.다음 개인전부터 참가인원의 반에서 한명더 까지 시상하겠습니다
+11명이면 6명 이런식으로
+7.팀배정 공개후 (3시예정) 미참석자가 발생해도 그래도 팀전 팀퍽 진행합니다
+8.시드 하한선 적용하겠습니다
+팀전을 제외한 개인 에버+ 모든 게임에 적용합니다` };
+const S = (k) => { const v = one('set', k); return v === undefined || v === '' ? DEF[k] : v; };
+const holidaySet = () => new Set(String(S('holidays')).split(/[,\s]+/));
+
+/* ---------- 정모 일정 ---------- */
+/* 화요 정모는 매주, 금요 정모는 매월 둘째·넷째 금요일. 공지는 이틀 전 13시. */
+const kindOf = (d) => (d.getDay() === 2 ? '화' : d.getDay() === 5 && [2, 4].includes(Math.ceil(d.getDate() / 7)) ? '금' : '');
+function meetingsBetween(from, to) {
+  const hol = holidaySet(), out = [];
+  for (let d = new Date(from); d <= to; d = addDays(d, 1)) { const k = kindOf(d); if (k) out.push({ date: new Date(d), key: ymd(d), kind: k, off: hol.has(ymd(d)) }); }
+  return out;
+}
+const nextMeetings = (n, from) => meetingsBetween(from || today(), addDays(from || today(), 90)).filter((m) => !m.off).slice(0, n);
+/* 지금 손대는 정모: 지난 이틀 안에 정모가 있었으면 그것, 아니면 다음 정모 */
+function workMeeting() {
+  const past = meetingsBetween(addDays(today(), -2), addDays(today(), -1)).filter((m) => !m.off);
+  const next = nextMeetings(1)[0];
+  return next && +next.date === +today() ? next : past.length ? past[past.length - 1] : next;
+}
+const meetName = (m) => (m.kind === '금' ? '금요' : m.kind === '화' ? '화요' : DOW[m.date.getDay()] + '요') + '정모';
+const meetingOf = (key) => { const d = parseYmd(key); return { date: d, key, kind: DOW[d.getDay()] }; };
+function meetingSelect(value, on) {
+  const list = meetingsBetween(addDays(today(), -21), addDays(today(), 28)).filter((m) => !m.off);
+  if (value && !list.some((m) => m.key === value)) list.unshift(meetingOf(value));
+  return select(value, list.map((m) => [m.key, mdw(m.date) + ' ' + meetName(m)]), on);
+}
+
+/* ---------- 회원 ---------- */
+const FLOOR = { A: 211, B: 191, C: 171, D: 151 };
+const SEEDS = 'ABCD';
+const COLOR = { A: '#70ad47', B: '#5b9bd5', C: '#ffc000', D: '#ed7d31' };
+const seedOf = (ever) => (ever >= 211 ? 'A' : ever >= 191 ? 'B' : ever >= 171 ? 'C' : 'D');
+const members = () => Object.entries(all('mem')).filter(([, m]) => !m.out).map(([name, m]) => ({ name, ...m })).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+const saveMember = (name, patch) => put('mem', name, patch, true);
+const nickOf = (n) => (n.match(/\((.*)\)/) || [])[1] || '';
+const baseName = (n) => n.split('(')[0];
+/* 글에서 이름 찾기: 전체 이름, 별명, 성 뺀 이름(겹치지 않을 때) */
+function findName(word, list) {
+  const t = word.replace(/\s+/g, '').replace(/님$/, '');
+  if (!t) return '';
+  const exact = list.find((n) => n === t || baseName(n) === t || nickOf(n) === t);
+  if (exact) return exact;
+  const given = list.filter((n) => baseName(n).length === 3 && baseName(n).slice(1) === t);
+  return given.length === 1 ? given[0] : '';
+}
+
+/* ---------- 표 그림 ---------- */
+/* tables = [{caption, widths, rows:[[cell]]}] cell = 값 또는 {v,bg,color,bold,span} */
+function drawSheet({ title, notes = [], tables, footer = [], perRow = 1 }) {
+  const pad = 24, rh = 36, gap = 24;
+  const tw = (t) => t.widths.reduce((a, b) => a + b, 0);
+  const groups = []; for (let i = 0; i < tables.length; i += perRow) groups.push(tables.slice(i, i + perRow));
+  const W = Math.max(520, ...groups.map((g) => g.reduce((a, t) => a + tw(t), 0) + gap * (g.length - 1))) + pad * 2;
+  const H = pad * 2 + 46 + notes.length * 30 + groups.reduce((a, g) => a + Math.max(...g.map((t) => t.rows.length * rh + (t.caption ? 34 : 0))) + gap, 0) + footer.length * 28;
+  const S2 = W * H * 4 > 14e6 ? Math.sqrt(14e6 / (W * H)) : 2;
+  const cv = h('canvas', { width: Math.round(W * S2), height: Math.round(H * S2) }); const c = cv.getContext('2d'); c.scale(S2, S2);
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.textBaseline = 'middle';
+  const text = (s, x, y, o = {}) => { c.font = (o.bold ? '700 ' : '400 ') + (o.size || 16) + 'px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif'; c.fillStyle = o.color || '#111'; c.textAlign = o.align || 'center'; c.fillText(String(s), x, y, o.max); };
+  let y = pad;
+  text(title, W / 2, y + 18, { bold: true, size: 24 }); y += 46;
+  for (const n of notes) { text(n, pad, y + 14, { align: 'left', color: '#d00', bold: true, max: W - pad * 2 }); y += 30; }
+  for (const g of groups) {
+    let x = (W - g.reduce((a, t) => a + tw(t), 0) - gap * (g.length - 1)) / 2;
+    for (const t of g) {
+      let ty = y; if (t.caption) { text(t.caption, x + tw(t) / 2, ty + 16, { bold: true }); ty += 34; }
+      for (const row of t.rows) {
+        let cx = x, col = 0;
+        for (let cell of row) {
+          if (cell === null || typeof cell !== 'object') cell = { v: cell ?? '' };
+          let w = 0; for (let i = 0; i < (cell.span || 1); i++) w += t.widths[col++] || 0;
+          if (cell.bg) { c.fillStyle = cell.bg; c.fillRect(cx, ty, w, rh); }
+          c.strokeStyle = '#222'; c.lineWidth = 1; c.strokeRect(cx, ty, w, rh);
+          text(cell.v, cx + w / 2, ty + rh / 2, { bold: cell.bold, color: cell.color, max: w - 8 });
+          cx += w;
+        }
+        ty += rh;
+      }
+      x += tw(t) + gap;
+    }
+    y += Math.max(...g.map((t) => t.rows.length * rh + (t.caption ? 34 : 0))) + gap;
+  }
+  for (const f of footer) { text(f, pad, y + 10, { align: 'left', max: W - pad * 2 }); y += 28; }
+  return cv;
+}
+const IS_KAKAO = /KAKAOTALK/i.test(navigator.userAgent);
+function openOutside() { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href.split('#')[0] + '#k=' + KEY); }
+async function shareFile(blob, filename) {
+  const file = new File([blob], filename, { type: blob.type });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const url = URL.createObjectURL(blob);
+  const a = h('a', { href: url, download: filename }); document.body.append(a); a.click(); a.remove();
+  if (IS_KAKAO) toast('카톡 안에서는 저장이 안 될 수 있습니다. 위의 "인터넷 앱으로 열기"를 눌러 주세요');
+}
+function imageOut(holder, canvas, filename) {
+  const url = canvas.toDataURL('image/png');
+  const share = async () => shareFile(await (await fetch(url)).blob(), filename);
+  holder.replaceChildren(h('img', { src: url, class: 'sheet', alt: filename }), btn('그림 저장·보내기', share, 'primary'), note('저장이 안 되면 그림을 길게 눌러 저장하세요.'));
+  holder.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* ---------- 화면 틀 ---------- */
+let TABS = [], current = '';
+function show(id) {
+  current = id; const view = document.getElementById('view'); view.replaceChildren();
+  const tab = TABS.find((t) => t[0] === id);
+  if (!members().length) { const bad = syncState === 'badkey', off = syncState === 'offline'; view.append(card(null, h('p', { class: 'big' }, !KEY || bad ? '카톡으로 받은 링크로 열어 주세요' : off ? '인터넷 연결을 확인해 주세요' : '자료를 불러오는 중입니다'), note(!KEY ? '주소 뒤의 열쇠가 빠지면 회원 자료가 보이지 않습니다.' : bad ? '열쇠가 맞지 않는 주소입니다. 새 링크를 받아 주세요.' : '처음 열 때 몇 초 걸립니다. 인터넷이 켜져 있어야 합니다.'))); }
+  else tab[2](view);
+  document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
+}
+function rerender() { const y = window.scrollY; show(current); window.scrollTo(0, y); }
+const go = (id) => { show(id); window.scrollTo(0, 0); };
+function start(tabs) {
+  TABS = tabs;
+  document.querySelector('header h1').textContent = '비투비 ' + APP.name;
+  document.querySelector('header p').textContent = APP.sub;
+  const nav = document.querySelector('nav');
+  for (const [id, label] of tabs) { const b = btn(label, () => go(id)); b.dataset.id = id; nav.append(b); }
+  if (IS_KAKAO) document.getElementById('kakao').replaceChildren(h('span', null, '그림·엑셀 저장은'), btn('인터넷 앱으로 열기', openOutside, 'small'));
+  setState(syncState);
+  show(tabs[0][0]);
+  if (IS_KAKAO && KEY) { try { if (!sessionStorage.getItem(NS + 'out')) { sessionStorage.setItem(NS + 'out', '1'); openOutside(); } } catch (e) {} }
+  sync();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+  window.addEventListener('online', sync);
+  setInterval(() => { if (!document.hidden) sync(); }, 60000);
+}
+
+/* ---------- 홈(할 일) ---------- */
+function todoList(tasks) {
+  const done = LS.get('done', {});
+  if (!tasks.length) return note('가까운 날에 정해진 일이 없습니다.');
+  return h('ul', { class: 'checks' }, tasks.map((t) => h('li', null,
+    h('label', null, h('input', { type: 'checkbox', checked: done[t.id], onchange: (e) => { done[t.id] = e.target.checked; LS.set('done', done); } }),
+      h('div', null, h('b', null, t.when), h('span', null, t.what))),
+    t.go ? btn('열기', () => go(t.go), 'small') : null)));
+}
+/* make(m) 은 정모 하나에 대한 [{off, at, what, go}] 를 돌려준다. off 는 정모일 기준 날짜 차이 */
+function upcoming(make, extra = []) {
+  const from = addDays(today(), -1), to = addDays(today(), 10);
+  const tasks = [];
+  for (const m of meetingsBetween(addDays(from, -3), addDays(to, 3)).filter((x) => !x.off)) {
+    for (const t of make(m)) {
+      const d = addDays(m.date, t.off || 0);
+      if (d >= from && d <= to) tasks.push({ id: ymd(d) + t.what, sort: ymd(d) + (t.at || ''), when: mdw(d) + (t.at ? ' ' + t.at : ''), what: t.what, go: t.go });
+    }
+  }
+  for (const t of extra) if (t.date >= from && t.date <= to) tasks.push({ id: ymd(t.date) + t.what, sort: ymd(t.date), when: mdw(t.date), what: t.what, go: t.go });
+  return tasks.sort((a, b) => a.sort.localeCompare(b.sort));
+}
+function monthDays(make) { const t = today(); return [-1, 0, 1].flatMap((i) => make(new Date(t.getFullYear(), t.getMonth() + i, 1))); }
+const holidayNotes = () => meetingsBetween(today(), addDays(today(), 14)).filter((m) => m.off).map((m) => mdw(m.date) + ' ' + meetName(m) + '는 쉬는 날입니다.');
+function homeTab(el, { steps, make, extra, monthly: monthTask }) {
+  const who = LS.get('who', '');
+  el.append(card('처음 맡으셨나요?', h('ol', { class: 'steps' }, steps.map(([t, d, goId]) => h('li', null, h('b', null, t), h('span', null, d), goId ? btn('이 일 하기', () => go(goId), 'small') : null))),
+    field('이번 달 담당자 이름', input(who, (v) => LS.set('who', v.trim()), { placeholder: '내 이름' }))));
+  el.append(card('곧 해야 할 일', holidayNotes().map(note), todoList(upcoming(make, extra))));
+  const m = today().getMonth() + 1;
+  const rows = (monthTask || []).filter((r) => r[0] === m);
+  if (rows.length) el.append(card(m + '월에 챙길 일', h('ul', null, rows.map((r) => h('li', null, r[1])))));
+}
+
+/* ---------- 연간 일정·규칙 ---------- */
+const YEAR = [
+  [1, '새 운영진 첫 회식', 'all'], [1, '12월에 안 낸 가입비를 1월 1일부터 받기', 'president treasurer'], [1, '가입비(12만원) 미납자 회칙 처리', 'president treasurer'],
+  [2, '클럽티: 로고·색 투표, 사이즈 확인', 'president'], [2, '클럽티 5만원 입금 안내와 수금', 'treasurer'],
+  [4, '타 볼링장 탐방·원정 (2026년에는 4~5월)', 'president treasurer game'], [6, '창단 게임(전야제 벙 포함)과 창단 사진', 'all'], [6, '클럽 의견 수렴(무기명 투표)', 'president'],
+  [7, '교류전·원정 (2026년에는 6~7월)', 'president treasurer game'], [10, '교류전: 참가 모집, 참가비, 레인 배정, 정산', 'president treasurer game'],
+  [11, '연말 이벤트 날짜 공지', 'president'], [11, '다음 해 가입비 12만원 안내·수금 (2026년에는 11/19~30)', 'president treasurer'], [11, '회장 투표 공지 (후보: 6개월 이상 정회원, 현 운영진 제외)', 'president'],
+  [12, '회장 투표 (12월 1일)', 'president'], [12, '연말 이벤트: 시상품, 참가비, 사진', 'all'], [12, '마지막 정모까지 에버 모으기 (2026년은 12/29)', 'game'], [12, '명예의전당 게임 사진 앨범', 'president ops'], [12, '통장·세이프박스 정리', 'treasurer'],
+];
+const MY_YEAR = () => YEAR.filter((r) => r[2] === 'all' || r[2].includes(APP.id));
+const RULES = [
+  ['정모', ['화요 정모: 매주 화요일 동서울 볼링장 6층, 7:20 집합, 7:30 시작', '금요 정모: 매월 둘째·넷째 금요일, 7:10 집합, 7:15 시작', '공휴일·볼링장 행사 때는 쉽니다', '참가 접수: 화요는 일요일 13시 ~ 화요일 14시, 금요는 수요일 13시 ~ 금요일 14시. 3만원 입금 순서', '14시 전 취소 100% 환불, 14시 뒤 환불 없음', '15명까지 전원 참석, 16번부터 대기', '1~3번 자리는 신입·게스트 우선']],
+  ['게임·시상', ['개인전 4게임, 테이블당 4~6명, 게임마다 오른쪽 테이블로 이동', '팀 순위(개인 에버 기준 총핀), 팀전·팀퍽 게임마다 시상', '시드: A 211 이상, B 191~210, C 171~190, D 170 이하', '시드 1등 최대 5천원. 올라간 시드는 내려가지 않음', '시드 하한선(팀전 제외): A 211, B 191, C 171, D 151', '시드 그룹이 1명이면 다른 그룹과 함께', '개인전 시상은 참가 인원의 반 + 1명까지']],
+  ['벌금·에버', ['지각(화 7:20, 금 7:10 준비 안 됨) 5,000원, 클럽티 미착용 5,000원', '정모에서 개인 에버 미달 1,000원 (0.5점 반올림)', '3개월 에버 1등은 게임당 -5점까지 허용', '번개 지각 5,000원', '월 정모 2회(번개 2회 = 정모 1회)를 못 채우면 에버 +10', '신입은 정모+번개(5인 이상) 4회 뒤 개인시드·이벤트 참여', '참여 포인트: 정모 3점, 번개 1점, 벙주 +1점']],
+  ['회칙(밴드에서 확인한 부분)', ['정회원은 월 2회 정기전(번개 2회 = 1회) 참석', '제명 사유: 새 회기 가입비 12만원 미납, 2개월 무연락 불참, 회원 이탈 도모, 별도 모임으로 활동 저해, 개인 분쟁으로 활동 곤란', '강퇴·탈퇴 회원 재가입은 투표, 1명이라도 반대하면 불가', '공지는 뒤풀이나 사석이 아니라 밴드 공지로']],
+];
+function yearTab(el) {
+  const m = today().getMonth() + 1;
+  el.append(card('연간 일정 (2026년 밴드 기록 기준)', h('ul', { class: 'year' }, MY_YEAR().map((r) => h('li', { class: r[0] === m ? 'now' : '' }, h('b', null, r[0] + '월'), h('span', null, r[1]))))));
+  for (const [t, rows] of RULES) el.append(h('details', { class: 'card' }, h('summary', null, t + ' 규칙'), h('ul', null, rows.map((x) => h('li', null, x)))));
+  const link = location.href.split('#')[0] + '#k=' + KEY;
+  el.append(card('다음 담당자에게 넘기기', note('아래 링크를 카톡으로 보내면 끝입니다. 지금까지의 자료가 그대로 이어집니다. 링크를 가진 사람은 자료를 볼 수 있으니 담당자에게만 보내세요.'),
+    btn('내 직책 링크 복사', () => copyText('[비투비 ' + APP.name + ']\n' + link).then(() => toast('복사했습니다. 카톡에 붙여 보내세요')), 'primary')));
+  if (APP.id !== 'ops') el.append(card('설정', field('정모 쉬는 날(공휴일, 볼링장 행사)', area(S('holidays'), (v) => put('set', 'holidays', v), 4)), note('2027년 관공서 공휴일이 들어 있습니다. 볼링장 행사 날짜는 뒤에 더해 주세요.')));
+}
+
+
+'use strict';
+const STEPS = [
+  ['① 정모 이틀 전 오후 1시에 공지 올리기', '화요정모는 일요일, 금요정모(둘째·넷째 주)는 수요일', 'notice'],
+  ['② 정모 날 오후 2시까지 참석 명단 정리', '총무가 알려 준 입금 순서대로 적고, 16번부터는 대기 안내', 'roster'],
+  ['③ 정모 진행', '공지 발표, 지각·클럽티 벌금(5,000원) 안내', ''],
+  ['④ 매달 초 번개 앨범 만들기', '[00년 0월 벙개] 이름으로 밴드 사진첩에 만들기', 'post'],
+  ['⑤ 행사·경조사 글', '가입비, 투표, 결혼·부고 글을 골라서 복사', 'post'],
+];
+const make = (m) => {
+  const n = meetName(m);
+  const out = [
+    { off: -2, at: '13:00', what: md(m.date) + ' ' + n + ' 공지 올리기', go: 'notice' },
+    { off: 0, at: '14:00', what: n + ' 참석 명단 마감, 대기자에게 알리기', go: 'roster' },
+    { off: 0, at: m.kind === '금' ? '19:10' : '19:20', what: n + ' 진행: 공지 발표, 벌금 안내' },
+  ];
+  if (m.kind === '화' && m.date.getDate() <= 7) out.unshift({ off: -5, what: '첫 화요 회식 장소 예약 (이날은 팀전 없는 토너먼트)', go: 'notice' });
+  return out;
+};
+const extra = monthDays((d) => [{ date: d, what: '[' + String(d.getFullYear()).slice(2) + '년 ' + (d.getMonth() + 1) + '월 벙개] 앨범 만들기', go: 'post' }]);
+const home = (el) => homeTab(el, { steps: STEPS, make, extra, monthly: MY_YEAR() });
+
+/* ---------- 정모 공지 ---------- */
+let noticeKey = '';
+function noticeLines(kind) {
+  const fri = kind === '금';
+  return [
+    ['일정', [fri ? '매월 2, 4주 금요일' : '매주 화요일', '(공휴일 및 볼링장 행사 시 제외)']],
+    ['장소', ['동서울 볼링장 6층']],
+    ['시간', [fri ? 'PM 7:10 (게임시작 7:15)' : 'PM 7:20 (게임시작 7:30)']],
+    ['참가방법', ['1) 입금순서 참석', '2) ' + (fri ? '수요일 PM 1시부터 ~ 금요일 PM 2시까지' : '일요일 PM 1시부터 ~ 화요일 PM 2시까지')]],
+    ['입금계좌', [S('account') || '(계좌를 넣어 주세요)', '입금액 ' + won(S('fee')) + '원']],
+    ['게임방식', ['1) 개인전 4게임 원칙', '2) 레인이동 우측 1테이블 이동 (4~6명씩 팀배정 시)', '3) 시상: 총핀 팀 순위(개인에버 기준)', '    팀퍽 매게임 (10프레임 스트라이크 갯수, 총핀 순)', '    팀전 매게임 (기준총핀 순)', '    개인시드별 (4게임 총핀) 1등 최대 5천원', '    A시드 211 이상 · B 191~210 · C 171~190 · D 170 이하']],
+    ['참가인원', ['1) 레인배정은 1테이블당 4~6명', '2) 참석순서 1~3번은 신입·게스트 우선 (당일 입금 제외)', '3) 4~6명의 배수로 팀배정', '4) 클럽통장에 입금한 회원만 참석·대기 (댓글 불인정)', '5) 대기자는 당일 오후 2시까지 참석 여부 통보', '6) ' + (fri ? '금요일' : '화요일') + ' PM 2시까지 취소 100% 환불, 이후 환불 X', '7) 15인 이하는 전원 참석, 16번부터 대기']],
+    ['레인배정', ['1) 당일 밴드 공지', '2) 에버등급별 배정 (4게임 합산 최대 100점 편차)', '3) 레인배정은 운영진 전담']],
+    ['벌칙 및 규정', ['1) ' + (fri ? '7:10' : '7:20') + '까지 투구준비가 안 되면 벌금 5,000원', '2) 클럽티 미착용 시 벌금 5,000원', '3) 입금 후 당일 불참 시 팀은 기준에버로 합계', '4) 개인에버 미달 시 1,000원 벌금 (0.5점 반올림)', '5) 개인 시드는 상위로만 조정', '6) 3개월 에버 1등은 매게임 -5점까지 허용', '7) 정모 참가 포인트 3점 (이벤트·행사 시 가산)', '8) 신입은 정모+벙개(5인 이상) 4회 참석 후 이벤트 참가', '9) 정모 월 2회(번개 2회=정모 1회) 미참석 시 에버 +10', '10) 팀전 보드판은 왼쪽 1번 투구자가 작성']],
+  ];
+}
+function drawNotice(kind) {
+  const W = 1000, lh = 36, pad = 36;
+  const blocks = noticeLines(kind);
+  const H = 130 + blocks.reduce((a, b) => a + b[1].length * lh + 16, 0) + pad;
+  const cv = h('canvas', { width: W, height: H }); const c = cv.getContext('2d');
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.textBaseline = 'middle';
+  const font = (size, bold) => { c.font = (bold ? '700 ' : '500 ') + size + 'px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif'; };
+  c.textAlign = 'center'; c.fillStyle = '#111'; font(54, true); c.fillText(kind + '요 정모 공지', W / 2, 66);
+  c.textAlign = 'left'; let y = 140;
+  for (const [label, lines] of blocks) {
+    font(24, true); c.fillStyle = '#2f6db5'; c.fillText(label + ':', pad, y);
+    for (const line of lines) {
+      font(24, false); c.fillStyle = /환불|벌금|\+10|입금액|-5점|공휴일/.test(line) ? '#c0222a' : '#111';
+      const indent = line.startsWith('    ') ? 24 : 0;
+      c.fillText(line.trim(), 210 + indent, y, W - 210 - indent - pad); y += lh;
+    }
+    y += 16;
+  }
+  return cv;
+}
+function noticeTab(el) {
+  const next = nextMeetings(1)[0];
+  if (!noticeKey) noticeKey = next.key;
+  const m = meetingOf(noticeKey); const d = m.date;
+  const first = m.kind === '화' && d.getDate() <= 7;
+  let place = LS.get('place-' + noticeKey, '');
+  const text = () => (m.kind === '금'
+    ? md(d) + ' 금요정모\n\n#금요정모_'
+    : md(d) + ' 화요정모' + (first ? '\n첫 화요정모라 게임 후 회식이 있습니다' + (place ? '\n회식 장소: ' + place : '') : '') + '\n\n#화요일정모');
+  const box = postBox(text, 6);
+  const pic = h('div');
+  el.append(card('1. 공지 올릴 정모 고르기', field('정모', meetingSelect(noticeKey, (v) => { noticeKey = v; rerender(); })),
+    h('p', { class: 'big' }, '올리는 때: ' + mdw(addDays(d, -2)) + ' 오후 1시'),
+    first ? field('회식 장소', input(place, (v) => { place = v.trim(); LS.set('place-' + noticeKey, place); box.refresh(); })) : null));
+  el.append(card('2. 글 복사', box));
+  el.append(card('3. 공지 그림',
+    field('입금 계좌 (그림에 들어갑니다. 총무가 바뀌면 고치세요)', input(S('account'), (v) => put('set', 'account', v), { placeholder: '은행 계좌번호 예금주' })),
+    btn('공지 그림 만들기', () => imageOut(pic, drawNotice(m.kind === '금' ? '금' : '화'), '비투비_' + meetName(m) + '_공지.png'), 'primary'), pic));
+  el.append(card('4. 밴드에 올리는 순서', h('ol', null, ['밴드 비투비 → 글쓰기', '복사한 글 붙여 넣기', '저장한 공지 그림 첨부', '할 일(To-Do) "참여순서" 추가', '게시'].map((x) => h('li', null, x)))));
+}
+
+/* ---------- 참석 명단 ---------- */
+let rosterKey = '';
+function rosterTab(el) {
+  if (!rosterKey) rosterKey = nextMeetings(1)[0].key;
+  const m = meetingOf(rosterKey);
+  let text = (one('ros', rosterKey) || {}).text || '';
+  const out = h('div');
+  const parse = () => text.split(/\n|,/).map((s) => s.replace(/^\s*\d+[.)]?\s*/, '').trim()).filter(Boolean);
+  const draw = () => {
+    const names = parse(); const n = names.length;
+    const splits = []; for (let k = Math.max(1, Math.ceil(n / 6)); k <= Math.floor(n / 4); k++) { const b = Math.floor(n / k), r = n % k; splits.push(k + '팀: ' + Array.from({ length: k }, (_, i) => b + (i < r ? 1 : 0)).join('·') + '명'); }
+    const list_ = members().map((p) => p.name); const full = names.map((x) => findName(x, list_) || x); const dup = [...new Set(full.filter((x, i) => full.indexOf(x) !== i))];
+    out.replaceChildren(h('p', { class: 'big' }, '입금 ' + n + '명' + (n > 15 ? ' (16번부터 ' + (n - 15) + '명 대기)' : n ? ' (전원 참석)' : '')), dup.length ? h('p', { class: 'warn' }, '두 번 적힌 이름: ' + dup.join(', ') + ' (하나를 지워 주세요)') : '',
+      h('ol', { class: 'names' }, names.map((x, i) => h('li', { class: i >= 15 ? 'wait' : '' }, x + (i >= 15 ? ' (대기)' : '')))),
+      n >= 4 ? note('테이블당 4~6명 나눔: ' + (splits.join(' / ') || '딱 맞지 않음, 남는 인원은 대기')) : '',
+      n > 15 ? h('div', null, h('h3', null, '대기자에게 보낼 글'), postBox(() => md(m.date) + ' ' + meetName(m) + ' 대기자 안내\n' + names.slice(15).map((x, i) => (i + 16) + '. ' + x).join('\n') + '\n팀 배정 결과에 따라 참석 확정 여부를 오늘 오후 2시까지 알려 드리겠습니다.', 6)) : '');
+  };
+  const ta = area(text, (v) => { text = v; put('ros', rosterKey, { text: v }); draw(); }, 8, '입금한 순서대로 한 줄에 한 명\n홍길동\n김철수');
+  const pick = select('', [['', '회원 골라서 추가'], ...members().map((p) => p.name)], (v) => { if (!v) return; text = (text.trim() ? text.trim() + '\n' : '') + v; ta.value = text; put('ros', rosterKey, { text }); pick.value = ''; draw(); });
+  el.append(card('참석 명단', field('정모', meetingSelect(rosterKey, (v) => { rosterKey = v; rerender(); })),
+    note('신입·게스트는 최대 3명까지 맨 위에 적습니다. 적은 명단은 경기이사 화면에서 그대로 불러옵니다.'), pick, ta, out));
+  draw();
+}
+
+/* ---------- 행사 글·회원 ---------- */
+const TEMPLATES = {
+  album: ['월 벙개 앨범 이름', ['date'], (f) => { const d = parseYmd(f.date); return '[' + String(d.getFullYear()).slice(2) + '년 ' + (d.getMonth() + 1) + '월 벙개]'; }],
+  dues: ['가입비 납부 안내', ['year', 'from', 'to'], (f) => (f.year || '') + '년 클럽 가입비 납부 안내\n기간: ' + (f.from || '') + ' ~ ' + (f.to || '') + ' 24시까지 12만원\n클럽통장 납부(미가입 회원은 회장투표 참가 못함)\n#운영진_공지글'],
+  vote: ['회장 투표 공지', ['year', 'date'], (f) => (f.year || '') + '년도 회장투표 공지\n기간: ' + md(parseYmd(f.date)) + ' 오전 10시부터 24시까지 별도 투표 공지\n회장후보: 6개월 이상 정회원 (현 운영진 제외)\n회장투표는 ' + (f.year || '') + '년 가입 회원만 후보 및 투표가 가능합니다.\n회장 희망 회원은 말씀해 주시면 후보 1번에 올려 드리겠습니다.\n모든 사항은 회칙을 준수합니다.\n궁금한 사항은 개인 문의 주세요. #운영진_공지글'],
+  wedding: ['결혼 축하', ['name', 'relation', 'date', 'place', 'link'], (f) => '귀한 인연을 맺어 한 가정을 이루려는 ' + (f.name || '') + ' 회원 ' + (f.relation || '') + '의 앞날을 같이 축복해 주세요.\n' + md(parseYmd(f.date)) + ' ' + (f.place || '') + '\n' + (f.link || '') + '\n#운영진_공지글'],
+  funeral: ['부고 알림', ['name', 'relation', 'link'], (f) => (f.name || '') + ' 회원\n' + (f.relation || '') + '의 부고 소식\n' + (f.link || '') + '\n\n#운영진_공지글'],
+  exchange: ['교류전·원정 공지', ['date', 'title', 'place', 'time', 'fee', 'deadline', 'count'], (f) => md(parseYmd(f.date)) + ' ' + (f.title || '교류전') + '\n장소: ' + (f.place || '') + '\n시간: ' + (f.time || '') + ' (10분 전 도착)\n참가비: ' + (f.fee || '') + ' (클럽통장 입금)\n마감: ' + (f.deadline || '') + '까지\n자세한 내용 별도 공지\n참가인원 ' + (f.count || '') + '명 (부족 시 타클럽 충원)\n\n#운영진_공지글'],
+  yearend: ['연말 이벤트 공지', ['date', 'time'], (f) => '연말 이벤트 공지\n' + md(parseYmd(f.date)) + ' ' + (f.time || '') + '\n미리 시간 비워 주세요.\n참여신청은 별도 공지 올리겠습니다. #운영진_공지글'],
+  opinion: ['의견 수렴 투표', ['title'], (f) => '클럽 의견수렴\n' + (f.title || '건의할 내용을 무기명 투표 항목에 추가해 주세요.') + '\n항목 추가 후 의견 달아 주세요.\n#운영진_공지글'],
+  expel: ['강퇴 조치 안내', ['name'], (f) => '회칙에 의해 ' + (f.name || '') + ' 회원 강퇴조치 하였습니다.\n강퇴나 자진 탈퇴 회원이 다시 가입 시 회원의 투표로 다시 가입할 수는 있지만 기존 회원이 1명이라도 반대하시면 다시 가입 받지 않습니다. #운영진_공지글'],
+};
+const LABEL = { date: '날짜', place: '장소', title: '제목·내용', time: '시간', fee: '참가비', deadline: '마감일', count: '인원', name: '회원 이름', relation: '관계 (예: 아버님, 아들)', link: '알림 링크', year: '연도', from: '시작일', to: '끝나는 날' };
+let tplSel = 'album';
+function postTab(el) {
+  const holder = h('div');
+  const draw = () => {
+    const [, keys, mk] = TEMPLATES[tplSel];
+    const f = { ...LS.get('tpl-' + tplSel, {}), date: ymd(today()), year: String(today().getFullYear() + 1) };
+    const box = postBox(() => mk(f), 7);
+    holder.replaceChildren(...keys.map((k) => field(LABEL[k], input(f[k], (v) => { f[k] = v; const s = { ...f }; delete s.date; LS.set('tpl-' + tplSel, s); box.refresh(); }, k === 'date' ? { type: 'date' } : {}))), box);
+  };
+  el.append(card('밴드 글 만들기', field('글 종류', select(tplSel, Object.entries(TEMPLATES).map(([k, v]) => [k, v[0]]), (v) => { tplSel = v; draw(); })), holder));
+  draw();
+  const nm = { name: '', ever: 0 };
+  let outSel = '';
+  el.append(h('details', { class: 'card' }, h('summary', null, '회원 추가·탈퇴 (' + members().length + '명)'),
+    h('div', { class: 'row' }, input('', (v) => { nm.name = v.trim(); }, { placeholder: '새 회원 이름' }), num('', (v) => { nm.ever = v; }, { placeholder: '에버' }), btn('추가', () => {
+      if (!nm.name) return toast('이름을 적어 주세요'); if (members().some((p) => p.name === nm.name)) return toast('같은 이름이 있습니다');
+      saveMember(nm.name, { ever: nm.ever || 150, seed: seedOf(nm.ever || 150), low: false, out: false, g: '' }); toast('추가했습니다'); rerender();
+    }, 'small')),
+    h('div', { class: 'row' }, select('', [['', '탈퇴·강퇴 회원 고르기'], ...members().map((p) => p.name)], (v) => { outSel = v; }), btn('빼기', () => {
+      if (!outSel) return; if (!confirm(outSel + ' 님을 명단에서 뺄까요? 지난 기록은 남습니다.')) return; saveMember(outSel, { out: true }); rerender();
+    }, 'small')),
+    h('p', { class: 'note' }, members().map((p) => p.name).join(', '))));
+}
+start([['home', '할 일', home], ['notice', '정모 공지', noticeTab], ['roster', '참석 명단', rosterTab], ['post', '행사 글', postTab], ['year', '일정·규칙', yearTab]]);
+
+</script></body></html>
