@@ -86,6 +86,20 @@ table.grid8 tr:first-child td{font-weight:700;border-bottom:2px solid #999}
 .tx.out{border-left-color:#dc2626}
 nav::-webkit-scrollbar{display:none}
 nav{scrollbar-width:none}
+#tbwrap{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#fff}
+#tbwrap.off{visibility:hidden;pointer-events:none;z-index:-1}
+#tbwrap iframe{flex:1;width:100%;border:0}
+.tbbar{display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:var(--c);color:#fff}
+.tbbar button{margin:0;width:auto}
+body.tbopen{overflow:hidden}
+.shotfile{position:fixed;left:-9999px}
+.row.two>button{flex:1}
+ul.shots{list-style:none;padding:0;margin:0}
+ul.shots li{border-top:1px solid #eceef1;padding:8px 0}
+ul.shots li.warn-row{background:#fffbeb}
+ul.shots select{flex:1}
+.small-note{font-size:14px;color:#555}
+.small-note.warn{color:#b45309}
 </style></head>
 <body><header><h1></h1><p></p><div id="sync" class="sync"></div></header><div id="kakao"></div><nav></nav><main id="view"></main><div id="toast" role="status"></div>
 <script>
@@ -149,13 +163,25 @@ const HOLIDAYS_DEFAULT = '2026-12-25, 2027-01-01, 2027-02-06, 2027-02-07, 2027-0
 const DOCS = ['set', 'mem', 'ev', 'led', 'fine', 'ros', 'due'];
 const KEY = (() => {
   const m = location.hash.match(/k=([A-Za-z0-9_-]+)/);
-  if (m) { LS.set('k', m[1]); return m[1]; }
+  if (m) { const old = LS.get('k', ''); if (m[1] !== old) { if (old && !LS.get('lock', null)) LS.set('prevk', old); LS.set('until', ''); LS.set('lock', null); } LS.set('k', m[1]); return m[1]; }
   return LS.get('k', '');
 })();
+window.addEventListener('hashchange', () => location.reload());
 const cache = {}; for (const d of DOCS) cache[d] = LS.get('doc-' + d, { v: -1, data: {} });
 let pending = LS.get('pending', []);
 let syncState = KEY ? 'load' : 'nokey';
 let syncTimer = 0, syncing = false, seq = 0, loadedOnce = false;
+/* ---------- 사용 기간 ---------- */
+const kstToday = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+const dayKo = (s) => Number(s.slice(5, 7)) + '월 ' + Number(s.slice(8, 10)) + '일';
+let lockInfo = LS.get('lock', null);
+if (!lockInfo && LS.get('until', '') && kstToday() > LS.get('until', '')) lockInfo = { error: 'expired', until: LS.get('until', '') };
+function lockNow(info) { /* 기간이 지난 링크: 폰에 남은 자료를 지운다 */
+  lockInfo = info; LS.set('lock', info); LS.set('tbkey', ''); if (typeof tbDrop === 'function') tbDrop();
+  for (const d of DOCS) { cache[d] = { v: -1, data: {} }; try { localStorage.removeItem(NS + 'doc-' + d); } catch (e) {} }
+}
+const lockText = () => (lockInfo.error === 'early' ? '이 링크는 ' + dayKo(lockInfo.from) + '부터 ' + dayKo(lockInfo.until) + '까지 씁니다' : '사용 기간이 끝난 링크입니다 (' + dayKo(lockInfo.until) + '까지)');
+function showUntil() { const el = document.querySelector('header p'); const u = LS.get('until', ''); if (el) el.textContent = APP.sub + (u && !lockInfo ? ' · ' + dayKo(u) + '까지 사용' : ''); }
 const apply = (out, p) => { if (p.val === null) delete out[p.id]; else out[p.id] = p.merge ? { ...(out[p.id] || {}), ...p.val } : p.val; };
 function all(doc) {
   const out = { ...cache[doc].data };
@@ -175,7 +201,7 @@ function setState(s) {
   syncState = s;
   const el = document.getElementById('sync'); if (!el) return;
   const text = { load: '자료 불러오는 중', save: '저장 중', ok: '저장됨', offline: '인터넷 연결 안 됨. 폰에 임시 저장됨', nokey: '열쇠 없는 주소입니다. 카톡으로 받은 링크를 다시 눌러 주세요', badkey: '열쇠가 맞지 않습니다. 새 링크를 받아 주세요', denied: '이 직책에서는 저장할 수 없는 내용입니다', full: '저장 공간이 가득 찼습니다. 관리자에게 알려 주세요' }[s] || s;
-  el.textContent = text; el.className = 'sync ' + s;
+  el.textContent = lockInfo ? lockText() : text; el.className = 'sync ' + (lockInfo ? 'denied' : s);
 }
 async function sync() {
   if (!KEY) return setState('nokey');
@@ -187,12 +213,19 @@ async function sync() {
     const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k: KEY, have, ops: sent.map(({ doc, id, val, merge }) => ({ doc, id, val, merge })) }) });
     const out = await res.json();
     if (!out.ok) {
-      if (out.error === 'key') { setState('badkey'); if (!members().length) rerender(); }
+      const prev = LS.get('prevk', '');
+      if (out.error === 'early' && prev && prev !== KEY) { /* 다음 달 링크를 미리 누른 경우: 지금 링크를 계속 쓴다 */
+        LS.set('prevk', ''); LS.set('k', prev); LS.set('notice', '새 링크는 ' + dayKo(out.from) + '부터 열립니다. 그날 새 링크를 다시 눌러 주세요. 지금은 쓰던 링크로 계속합니다');
+        history.replaceState(null, '', location.pathname + '#k=' + prev); location.reload(); return;
+      }
+      if (out.error === 'expired' || out.error === 'early') { lockNow({ error: out.error, from: out.from, until: out.until }); setState('denied'); showUntil(); rerender(); if (out.error === 'early') schedule(60000); }
+      else if (out.error === 'key') { setState('badkey'); if (!members().length) rerender(); }
       else if (out.error === 'denied') { pending = pending.filter((p) => p.doc !== out.doc); LS.set('pending', pending); setState('denied'); schedule(1500); }
       else if (out.error === 'full') { setState('full'); schedule(60000); }
       else { setState('offline'); schedule(8000); }
       return;
     }
+    const wasLocked = !!lockInfo; lockInfo = null; LS.set('lock', null); LS.set('until', out.until || ''); if (out.tb) LS.set('tbkey', out.tb); showUntil(); if (wasLocked) loadedOnce = false;
     const done = new Set(sent.map((p) => p.n));
     pending = pending.filter((p) => !done.has(p.n)); LS.set('pending', pending);
     let changed = false;
@@ -336,7 +369,8 @@ let TABS = [], current = '';
 function show(id) {
   current = id; const view = document.getElementById('view'); view.replaceChildren();
   const tab = TABS.find((t) => t[0] === id);
-  if (!members().length) { const bad = syncState === 'badkey', off = syncState === 'offline'; view.append(card(null, h('p', { class: 'big' }, !KEY || bad ? '카톡으로 받은 링크로 열어 주세요' : off ? '인터넷 연결을 확인해 주세요' : '자료를 불러오는 중입니다'), note(!KEY ? '주소 뒤의 열쇠가 빠지면 회원 자료가 보이지 않습니다.' : bad ? '열쇠가 맞지 않는 주소입니다. 새 링크를 받아 주세요.' : '처음 열 때 몇 초 걸립니다. 인터넷이 켜져 있어야 합니다.'))); }
+  if (lockInfo) view.append(card(null, h('p', { class: 'big' }, lockText()), note('다음 링크는 링크를 보내 준 분에게 받아 주세요. 저장한 자료는 그대로 남아 있고 새 링크로 열면 이어집니다.')));
+  else if (!members().length) { const bad = syncState === 'badkey', off = syncState === 'offline'; view.append(card(null, h('p', { class: 'big' }, !KEY || bad ? '카톡으로 받은 링크로 열어 주세요' : off ? '인터넷 연결을 확인해 주세요' : '자료를 불러오는 중입니다'), note(!KEY ? '주소 뒤의 열쇠가 빠지면 회원 자료가 보이지 않습니다.' : bad ? '열쇠가 맞지 않는 주소입니다. 새 링크를 받아 주세요.' : '처음 열 때 몇 초 걸립니다. 인터넷이 켜져 있어야 합니다.'))); }
   else tab[2](view);
   document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
 }
@@ -345,13 +379,14 @@ const go = (id) => { show(id); window.scrollTo(0, 0); };
 function start(tabs) {
   TABS = tabs;
   document.querySelector('header h1').textContent = '비투비 ' + APP.name;
-  document.querySelector('header p').textContent = APP.sub;
+  showUntil();
   const nav = document.querySelector('nav');
   for (const [id, label] of tabs) { const b = btn(label, () => go(id)); b.dataset.id = id; nav.append(b); }
   if (IS_KAKAO) document.getElementById('kakao').replaceChildren(h('span', null, '그림·엑셀 저장은'), btn('인터넷 앱으로 열기', openOutside, 'small'));
   setState(syncState);
   show(tabs[0][0]);
   if (IS_KAKAO && KEY) { try { if (!sessionStorage.getItem(NS + 'out')) { sessionStorage.setItem(NS + 'out', '1'); openOutside(); } } catch (e) {} }
+  { const n = LS.get('notice', ''); if (n) { LS.set('notice', ''); toast(n); clearTimeout(toast.tm); toast.tm = setTimeout(() => document.getElementById('toast').classList.remove('on'), 9000); } }
   sync();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
   window.addEventListener('online', sync);
@@ -412,9 +447,8 @@ function yearTab(el) {
   const m = today().getMonth() + 1;
   el.append(card('연간 일정 (2026년 밴드 기록 기준)', h('ul', { class: 'year' }, MY_YEAR().map((r) => h('li', { class: r[0] === m ? 'now' : '' }, h('b', null, r[0] + '월'), h('span', null, r[1]))))));
   for (const [t, rows] of RULES) el.append(h('details', { class: 'card' }, h('summary', null, t + ' 규칙'), h('ul', null, rows.map((x) => h('li', null, x)))));
-  const link = location.href.split('#')[0] + '#k=' + KEY;
-  el.append(card('다음 담당자에게 넘기기', note('아래 링크를 카톡으로 보내면 끝입니다. 지금까지의 자료가 그대로 이어집니다. 링크를 가진 사람은 자료를 볼 수 있으니 담당자에게만 보내세요.'),
-    btn('내 직책 링크 복사', () => copyText('[비투비 ' + APP.name + ']\n' + link).then(() => toast('복사했습니다. 카톡에 붙여 보내세요')), 'primary')));
+  const until = LS.get('until', '');
+  el.append(card('사용 기간과 다음 담당자', note((until ? '이 링크는 ' + dayKo(until) + '까지 씁니다. ' : '') + '다음 담당자는 카톡으로 새 링크를 받습니다. 지금까지의 자료는 그대로 이어집니다. 링크를 가진 사람은 자료를 볼 수 있으니 다른 사람에게 전달하지 마세요.')));
   if (APP.id !== 'ops') el.append(card('설정', field('정모 쉬는 날(공휴일, 볼링장 행사)', area(S('holidays'), (v) => put('set', 'holidays', v), 4)), note('2027년 관공서 공휴일이 들어 있습니다. 볼링장 행사 날짜는 뒤에 더해 주세요.')));
 }
 

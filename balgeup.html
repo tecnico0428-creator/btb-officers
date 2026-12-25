@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="비투비 링크 발급">
+<title>비투비 링크 발급</title>
+<style>:root{--c:#374151}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:#f3f4f6;color:#161a20;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 12px}
+header h1{margin:0;font-size:22px}
+header p{margin:2px 0 0;font-size:14px;opacity:.9}
+nav{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid #d9dce1}
+nav button{flex:1 0 auto;min-width:64px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;margin:0;padding:12px 10px;color:#555;white-space:nowrap}
+nav button.on{color:var(--c);border-bottom-color:var(--c);font-weight:700}
+main{max-width:640px;margin:0 auto;padding:12px 12px 80px}
+.card{background:#fff;border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:16px;margin:14px 0 6px}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+button,.button{display:inline-block;min-height:44px;margin:4px 4px 4px 0;padding:8px 14px;border:1px solid #c9ced6;border-radius:10px;background:#fff;color:#161a20;font:inherit;text-decoration:none;cursor:pointer}
+button.primary{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+button.small{min-height:36px;padding:4px 10px;font-size:14px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid #c9ced6;border-radius:10px;font:inherit;background:#fff;color:inherit}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:0 0 22px;margin:0;accent-color:var(--c)}
+textarea.post{background:#fafbfc}
+.field{display:block;margin:8px 0}
+.field>span{display:block;font-size:14px;color:#555;margin-bottom:3px}
+.note{font-size:14px;color:#606774;margin:6px 0}
+.big{font-size:19px;font-weight:700;margin:8px 0}
+.huge{font-size:30px;font-weight:800;margin:0;color:var(--c)}
+.row{display:flex;gap:6px;align-items:center;margin:6px 0}
+.row input,.row select{flex:1;min-width:0}
+.row button,.row .button{flex:0 0 auto;margin:0}
+ul,ol{padding-left:20px;margin:6px 0}
+ul.checks,ul.year,ul.rows{list-style:none;padding:0}
+ul.checks li{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eceef1;padding:8px 0}
+ul.checks label{display:flex;gap:10px;flex:1;align-items:flex-start;cursor:pointer}
+ul.checks b{display:block;font-size:13px;color:var(--c)}
+ul.checks input:checked+div span{text-decoration:line-through;color:#888}
+ul.year li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #eceef1}
+ul.year b{flex:0 0 40px}
+ul.year li.now{background:#fff7d6;border-radius:8px;padding-left:6px}
+ul.rows li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eceef1;padding:4px 0}
+ol.names li.wait{color:#c2410c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+.pick{display:flex;gap:8px;align-items:center;min-height:40px;font-size:15px}
+i{display:inline-block;width:10px;height:10px;border-radius:3px;flex:0 0 10px;margin-right:4px}
+.team{display:flex;flex-wrap:wrap}
+button.member{border-left-width:8px}
+button.member.on{background:#fff1b8}
+.score{border-bottom:1px solid #eceef1;padding:8px 0}
+.score>div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}
+.score input{text-align:center;padding:6px 2px;min-width:0}
+.shot{border-bottom:1px solid #eceef1;padding:6px 0}
+table.sum{width:100%;border-collapse:collapse;font-size:15px}
+table.sum td{border-bottom:1px solid #eceef1;padding:5px 4px}
+table.sum td+td{text-align:right;white-space:nowrap}
+.mem{border-bottom:1px solid #eceef1;padding:8px 0}
+.mem .now{font-weight:400;font-size:13px;color:#606774}
+img.sheet{display:block;width:100%;height:auto;border:1px solid #ddd;margin:8px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;z-index:9}
+#toast.on{opacity:.95}
+
+.sync{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.2);font-size:13px}
+.sync.offline,.sync.badkey,.sync.nokey,.sync.denied{background:#fef2f2;color:#b91c1c;font-weight:700;border-radius:8px}
+#kakao:not(:empty){display:flex;align-items:center;justify-content:center;gap:8px;background:#fde68a;padding:4px 8px;font-size:14px}
+ol.steps{padding-left:0;list-style:none}
+ol.steps li{border-bottom:1px solid #eceef1;padding:9px 0}
+ol.steps b{display:block}
+ol.steps span{display:block;font-size:14px;color:#555}
+.warn{color:#b91c1c;font-weight:700}
+.wide{overflow-x:auto}
+table.grid8{font-size:14px;white-space:nowrap}
+table.grid8 tr:first-child td{font-weight:700;border-bottom:2px solid #999}
+.score1 b{flex:0 0 112px;font-size:14px;line-height:1.25}
+.score1 input{text-align:center;padding:6px 2px}
+.score1 input:nth-of-type(2){flex:0 0 52px}
+.score1 .av{flex:0 0 34px;text-align:right;font-weight:700}
+.tx{border:1px solid #e5e7eb;border-left:6px solid #2563eb;border-radius:10px;padding:2px 8px;margin:8px 0}
+.tx.out{border-left-color:#dc2626}
+nav::-webkit-scrollbar{display:none}
+nav{scrollbar-width:none}
+#tbwrap{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#fff}
+#tbwrap.off{visibility:hidden;pointer-events:none;z-index:-1}
+#tbwrap iframe{flex:1;width:100%;border:0}
+.tbbar{display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:var(--c);color:#fff}
+.tbbar button{margin:0;width:auto}
+body.tbopen{overflow:hidden}
+.shotfile{position:fixed;left:-9999px}
+.row.two>button{flex:1}
+ul.shots{list-style:none;padding:0;margin:0}
+ul.shots li{border-top:1px solid #eceef1;padding:8px 0}
+ul.shots li.warn-row{background:#fffbeb}
+ul.shots select{flex:1}
+.small-note{font-size:14px;color:#555}
+.small-note.warn{color:#b45309}
+</style></head>
+<body><header><h1></h1><p></p></header><main id="view"></main><div id="toast" role="status"></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyDrF78OcD2oveHRgdGMcenDzoq8htQWMg7otNU23jDP66HEiifEqplF4HRrMZoNPHX/exec";
+'use strict';
+/* 링크 발급: 관리자 열쇠로만 열린다. 담당 달을 고르면 직책 링크 4개를 만든다. */
+const KEY = (() => {
+  const m = location.hash.match(/k=([A-Za-z0-9_-]+)/);
+  try { if (m) localStorage.setItem('btbv2-admin-k', m[1]); return m ? m[1] : localStorage.getItem('btbv2-admin-k') || ''; } catch (e) { return m ? m[1] : ''; }
+})();
+const ROLE = [['president', '회장', 'hoejang'], ['treasurer', '총무', 'chongmu'], ['game', '경기이사', 'gyeonggi'], ['ops', '운영이사', 'unyeong']];
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) { if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v); }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c.nodeType ? c : String(c));
+  return el;
+}
+const btn = (t, fn, cls) => h('button', { type: 'button', class: cls || '', onclick: fn }, t);
+const dayKo = (s) => Number(s.slice(5, 7)) + '월 ' + Number(s.slice(8, 10)) + '일';
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('on'), 2600); }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = h('textarea', {}); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('복사했습니다. 카톡에 붙여 보내세요');
+}
+async function send(text) {
+  if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  copyText(text);
+}
+const view = document.getElementById('view');
+const out = h('div');
+const kst = new Date(Date.now() + 9 * 3600000);
+const ymOf = (i) => new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth() + i, 1)).toISOString().slice(0, 7);
+const left = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth() + 1, 0)).getUTCDate() - kst.getUTCDate();
+const sel = h('select', { onchange: () => out.replaceChildren() }, [0, 1, 2, 3].map((i) => h('option', { value: ymOf(i) }, ymOf(i).slice(0, 4) + '년 ' + Number(ymOf(i).slice(5)) + '월' + (i === 0 ? ' (이번 달)' : i === 1 ? ' (다음 달)' : ''))));
+sel.value = ymOf(left <= 10 ? 1 : 0);
+async function make() {
+  if (!KEY) return out.replaceChildren(h('p', { class: 'warn' }, '카톡으로 받은 발급 링크로 열어 주세요.'));
+  const month = sel.value;
+  out.replaceChildren(h('p', { class: 'note' }, '만드는 중입니다...'));
+  let res;
+  try { res = await (await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k: KEY, issue: { month } }) })).json(); }
+  catch (e) { return out.replaceChildren(h('p', { class: 'warn' }, '인터넷 연결을 확인하고 다시 눌러 주세요.')); }
+  if (!res.ok || !res.links) return out.replaceChildren(h('p', { class: 'warn' }, '발급 권한이 없는 링크입니다.'));
+  const base = new URL('.', location.href).href;
+  const period = dayKo(res.from) + ' ~ ' + dayKo(res.until);
+  const early = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10) < res.from;
+  out.replaceChildren(h('p', { class: 'big' }, Number(month.slice(5)) + '월 담당 링크 · ' + period), early ? h('p', { class: 'note' }, '미리 보내도 됩니다. ' + dayKo(res.from) + '부터 열립니다.') : null,
+    ...ROLE.map(([id, name, file]) => {
+      const text = '[비투비 ' + name + '] ' + month.slice(0, 4) + '년 ' + Number(month.slice(5)) + '월 담당\n사용 기간: ' + period + '\n' + base + file + '.html#k=' + res.links[id];
+      return h('section', { class: 'card' }, h('h2', null, name), btn('카톡으로 보내기', () => send(text), 'primary'), btn('복사', () => copyText(text)));
+    }));
+}
+document.querySelector('header h1').textContent = '비투비 링크 발급';
+document.querySelector('header p').textContent = '담당 달 말일까지, 가장 길게 35일';
+view.append(h('section', { class: 'card' }, h('label', { class: 'field' }, h('span', null, '담당 달'), sel), btn('링크 4개 만들기', make, 'primary'), h('p', { class: 'note' }, '이 화면의 주소는 다른 사람에게 보내지 마세요. 기간을 정하는 열쇠가 들어 있습니다.')), out);
+
+</script></body></html>
