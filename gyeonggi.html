@@ -423,7 +423,7 @@ function yearTab(el) {
 function makeXlsx(sheets) {
   const esc = (s) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const col = (i) => { let s = ''; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + ((i - 1) % 26)) + s; return s; };
-  const styleOf = (s, isNum) => (s === 'head' ? 3 : s === 'title' ? 9 : s === 'gray' ? (isNum ? 5 : 4) : s === 'yellow' ? 6 : s === 'blue' ? 7 : s === 'green' ? 8 : isNum ? 2 : 1);
+  const styleOf = (s, isNum) => (s === 'head' ? 3 : s === 'title' ? 9 : s === 'gray' ? (isNum ? 5 : 4) : s === 'yellow' ? 6 : s === 'blue' ? 7 : s === 'green' ? 8 : s === 'pink' ? 10 : isNum ? 2 : 1);
   const sheetXml = (sh) => '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
     '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" xSplit="' + (sh.freezeCols || 1) + '" topLeftCell="' + col(sh.freezeCols || 1) + '2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews>' +
     '<cols>' + sh.widths.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('') + '</cols><sheetData>' +
@@ -437,11 +437,11 @@ function makeXlsx(sheets) {
   const xf = (num, font, fillId, border) => '<xf numFmtId="' + num + '" fontId="' + font + '" fillId="' + fillId + '" borderId="' + border + '" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>';
   const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
     '<fonts count="3"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="14"/><name val="맑은 고딕"/></font></fonts>' +
-    '<fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' + fill('D9E1F2') + fill('D9D9D9') + fill('FFFF00') + fill('BDD7EE') + fill('92D050') + '</fills>' +
+    '<fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' + fill('D9E1F2') + fill('D9D9D9') + fill('FFFF00') + fill('BDD7EE') + fill('92D050') + fill('F8B4CB') + '</fills>' +
     '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border></borders>' +
-    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10">' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="11">' +
     xf(0, 0, 0, 0) + xf(0, 0, 0, 1) + xf(3, 0, 0, 1) + xf(0, 1, 2, 1) + xf(0, 0, 3, 1) + xf(3, 0, 3, 1) + xf(3, 0, 4, 1) + xf(3, 0, 5, 1) + xf(3, 0, 6, 1) + xf(0, 2, 0, 0) +
-    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    xf(0, 0, 7, 1) + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
   const files = {
     '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
       sheets.map((s, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('') + '</Types>',
@@ -811,7 +811,7 @@ function workbook(ym) {
   const y = yearPoints(ym.slice(0, 4));
   const points = { name: ym.slice(0, 4) + ' 참여포인트', widths: [20, ...y.head.slice(1).map(() => 8)], rows: [H(y.head), ...y.rows] };
   const target = shiftMonth(ym, 1);
-  const ev = { name: Number(target.slice(5)) + '월 에버·시드', widths: [20, 8, 6, 12, 10, 14], rows: [H(['이름', '에버', '시드', '3개월 총점', '게임수', '비고']), ...members().map((p) => { const c = everCalc(p, target); return [p.name, c.ever, c.seed, c.total, c.games, c.low ? '게임수 미달 +10' : '']; })] };
+  const ev = { name: Number(target.slice(5)) + '월 에버·시드', widths: [20, 6, 8, 6, 12, 10, 14], rows: [H(['이름', '성별', '에버', '시드', '3개월 총점', '게임수', '비고']), ...members().map((p) => { const c = everCalc(p, target); const row = [p.name, p.g || '', c.ever, c.seed, c.total, c.games, c.low ? '게임수 미달 +10' : '']; return p.g === '여' ? row.map((v, i) => (i < 2 ? { v, s: 'pink' } : v)) : row; })] };
   return makeXlsx([full, bung, points, ev]);
 }
 function monthTab(el) {
@@ -835,6 +835,7 @@ function monthTab(el) {
 }
 
 /* ---------- 에버·시드 ---------- */
+const PINK = '#f8b4cb';
 /* 월 기준 에버: 15일까지는 이번 달, 그 뒤는 다음 달 */
 function everMonthDefault() { const t = today(); return t.getDate() <= 15 ? monthKey(t) : shiftMonth(monthKey(t), 1); }
 const monthMemo = {};
@@ -881,10 +882,13 @@ function everTab(el) {
   const image = () => {
     const rows = members().map((p) => ({ ...p, ...everCalc(p, target) }));
     const left = [...rows].sort((a, b) => a.seed.localeCompare(b.seed) || b.ever - a.ever);
+    const female = (p) => (p.g === '여' ? PINK : '');
+    const gcell = (p) => ({ v: p.g || '', bg: female(p), bold: p.g === '여' });
+    const count = (g) => rows.filter((p) => p.g === g).length;
     imageOut(pic, drawSheet({ title: m + '월 기준 에버 및 시드', perRow: 2, tables: [
-      { widths: [42, 190, 60, 100], rows: left.map((p) => [{ v: p.seed, bg: COLOR[p.seed] }, { v: p.name, bg: COLOR[p.seed], bold: true }, { v: p.ever, bg: COLOR[p.seed] }, p.low ? '게임수 미달' : '']) },
-      { widths: [190, 60, 100, 70], rows: [['', '에버', '3개월 총점', '게임수'], ...rows.map((p) => [p.name, p.ever, p.total, p.games])] },
-    ], footer: ['올라간 시드 등급은 에버가 떨어져도 내려가지 않습니다', '기준 참가횟수(정모 2회, 번개 2회 = 정모 1회) 부족 +10 포함', '시드 하한선(팀전 제외): A 211 / B 191 / C 171 / D 151'] }), '비투비_' + target + '_에버.png');
+      { widths: [42, 190, 46, 60, 100], rows: [['', '이름', '성별', '에버', ''], ...left.map((p) => [{ v: p.seed, bg: COLOR[p.seed] }, { v: p.name, bg: COLOR[p.seed], bold: true }, gcell(p), { v: p.ever, bg: COLOR[p.seed] }, p.low ? '게임수 미달' : ''])] },
+      { widths: [190, 46, 60, 100, 70], rows: [['', '성별', '에버', '3개월 총점', '게임수'], ...rows.map((p) => [{ v: p.name, bg: female(p) }, gcell(p), p.ever, p.total, p.games])] },
+    ], footer: ['남 ' + count('남') + '명 · 여 ' + count('여') + '명 (분홍색 칸이 여성 회원)', '올라간 시드 등급은 에버가 떨어져도 내려가지 않습니다', '기준 참가횟수(정모 2회, 번개 2회 = 정모 1회) 부족 +10 포함', '시드 하한선(팀전 제외): A 211 / B 191 / C 171 / D 151'] }), '비투비_' + target + '_에버.png');
   };
   el.append(card('올리기와 확정', btn('에버표 그림 만들기', image, 'primary'), pic,
     btn(m + '월 에버 확정 (배정·점수에 사용)', () => {
@@ -894,12 +898,13 @@ function everTab(el) {
       toast('확정했습니다'); rerender();
     }),
     btn('글 복사', () => copyText(m + '월 기준 점수 및 3개월 점수\n이상한거나 궁금한거는\n개인톡(개인대화방)으로 물어봐주세요\n\n#운영진_공지글'))));
-  el.append(card('회원 ' + list.length + '명', note('이름을 누르면 고칠 수 있습니다.'), calc.map((p) => h('details', { class: 'mem' },
-    h('summary', null, h('i', { style: 'background:' + COLOR[p.seed] }), p.name + ' ' + p.ever + ' ', h('span', { class: 'now' }, '새 에버 ' + p.now.ever + ' · ' + p.now.seed + '시드' + (p.now.low ? ' · +10' : ''))),
+  const noG = list.filter((p) => !p.g).map((p) => p.name);
+  el.append(card('회원 ' + list.length + '명 (남 ' + list.filter((p) => p.g === '남').length + ' · 여 ' + list.filter((p) => p.g === '여').length + ')', note('이름을 누르면 고칠 수 있습니다. 분홍색 "여" 표시가 여성 회원입니다.'), noG.length ? h('p', { class: 'warn' }, '성별이 비어 있는 회원: ' + noG.join(', ')) : null, calc.map((p) => h('details', { class: 'mem' },
+    h('summary', null, h('i', { style: 'background:' + COLOR[p.seed] }), p.name + ' ', p.g ? h('span', { style: 'display:inline-block;padding:0 6px;border-radius:6px;font-size:13px;background:' + (p.g === '여' ? PINK : '#e5e7eb') }, p.g) : null, ' ' + p.ever + ' ', h('span', { class: 'now' }, '새 에버 ' + p.now.ever + ' · ' + p.now.seed + '시드' + (p.now.low ? ' · +10' : ''))),
     h('p', { class: 'note' }, '3개월 총점 ' + won(p.now.total) + ' / ' + p.now.games + '게임'),
     h('label', { class: 'pick' }, h('input', { type: 'checkbox', checked: p.now.low, onchange: (e) => { saveMember(p.name, { low: e.target.checked, lowManual: e.target.checked, lowFor: target }); rerender(); } }), '참석 부족 (+10)'),
     field('지금 에버', num(p.ever, (v) => saveMember(p.name, { ever: v }))), field('지금 시드', select(p.seed, [...SEEDS], (v) => saveMember(p.name, { seed: v }))),
-    field('성별(팀 배정용)', select(p.g || '', [['', '표시 안 함'], ['남', '남'], ['여', '여']], (v) => saveMember(p.name, { g: v })))))));
+    field('성별(에버표·팀 배정)', select(p.g || '', [['', '표시 안 함'], ['남', '남'], ['여', '여']], (v) => saveMember(p.name, { g: v })))))));
 }
 const clearMemo = () => { for (const k in monthMemo) delete monthMemo[k]; };
 const wrap = (fn) => (el) => { clearMemo(); fn(el); };
